@@ -78,20 +78,31 @@
     });
   }
 
-  /* 1d. ScrollExpand Zoom-In / Zoom-Out Hero Frame */
-  const scrollExpandEl = document.getElementById("hero-scroll-expand");
-  if (scrollExpandEl && typeof window.createScrollExpand === "function") {
-    window.createScrollExpand(scrollExpandEl, {
-      startWidth: 82,
-      startHeight: 78,
-      startRadius: 28,
-      endRadius: 0,
-      mediaZoom: 1.07,
-      scrollDistance: 0.85,
-      holdDistance: 0.18,
-      smoothing: 0.1,
-      useWindowScroll: true,
-    });
+  /* 1d. Opening Button Gate -> Expand Portfolio */
+  const introGate = document.getElementById("intro-gate");
+  const enterBtn = document.getElementById("enter-portfolio-btn");
+  const siteReveal = document.getElementById("site-reveal");
+
+  if (introGate && enterBtn && siteReveal) {
+    document.body.classList.add("is-locked");
+
+    function openPortfolio() {
+      introGate.classList.add("is-exiting");
+      document.body.classList.remove("is-locked");
+      siteReveal.classList.add("is-expanded");
+
+      window.setTimeout(function () {
+        introGate.hidden = true;
+        window.dispatchEvent(new Event("resize"));
+      }, 460);
+
+      window.setTimeout(function () {
+        siteReveal.classList.add("is-settled");
+        window.dispatchEvent(new Event("resize"));
+      }, 980);
+    }
+
+    enterBtn.addEventListener("click", openPortfolio, { once: true });
   }
 
   /* 2. Mobile Navigation Menu */
