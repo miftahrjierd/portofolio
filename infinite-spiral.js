@@ -112,6 +112,8 @@
     let dragging = false;
     let lastPointerY = 0;
     let dragMoved = false;
+    let separation = 0;
+    let targetSeparation = 0;
     let bounds = root.getBoundingClientRect();
     let previousTime = performance.now();
     let lastScrollY = window.scrollY;
@@ -223,12 +225,16 @@
       const followBlend = 1 - Math.exp(-delta * (dragging ? 22 : 11));
       progress += (targetProgress - progress) * followBlend;
 
+      const sepBlend = 1 - Math.exp(-delta * 6.5);
+      separation += (targetSeparation - separation) * sepBlend;
+
       const count = items.length;
       const half = count / 2;
       const width = Math.max(bounds.width, 1);
       const height = Math.max(bounds.height, 1);
       const fit = Math.min(1, width / (opts.cardWidth * 2.8), height / (opts.cardHeight * 2.35));
-      const responsiveRadius = Math.min(opts.radius, Math.max(72, width * 0.36)) * fit;
+      const baseRadius = Math.min(opts.radius, Math.max(96, width * 0.42)) * fit;
+      const responsiveRadius = baseRadius * (1 + separation * 0.78);
       const fadeStart = clamp(1 - opts.edgeFade, 0, 0.98);
       const turnSize = Math.max(opts.cardsPerTurn, 1);
 
@@ -237,9 +243,9 @@
         offset = modulo(offset + half, count) - half;
 
         const edge = Math.min(Math.abs(offset) / Math.max(half, 1), 1);
-        const opacity = 1 - smoothstep(fadeStart, 1, edge);
+        const opacity = (1 - smoothstep(fadeStart, 1, edge)) * (1 - separation * 0.68);
         const focus = 1 - Math.min(Math.abs(offset) / Math.max(turnSize * 0.65, 1), 1);
-        const scale = (1 + (opts.centerScale - 1) * focus) * fit;
+        const scale = (1 + (opts.centerScale - 1) * focus) * fit * (1 - separation * 0.12);
         const angle = offset * (360 / turnSize) + opts.rotation;
         const angleRadians = (angle * Math.PI) / 180;
         const x = Math.sin(angleRadians) * responsiveRadius;
@@ -247,7 +253,7 @@
         const depthScale = clamp(opts.perspective / Math.max(opts.perspective - z, 1), 0.72, 1.45);
         const visualScale = scale * depthScale;
         const depth = (z / Math.max(responsiveRadius, 1) + 1) / 2;
-        const blur = opts.edgeBlur * smoothstep(0.35, 1, edge);
+        const blur = opts.edgeBlur * smoothstep(0.35, 1, edge) + separation * 4.5;
 
         card.style.transform =
           "translate(-50%, -50%) translate3d(" +
@@ -262,7 +268,7 @@
         card.style.opacity = opacity.toFixed(3);
         card.style.filter = blur > 0.01 ? "blur(" + blur.toFixed(2) + "px)" : "none";
         card.style.zIndex = String(Math.round(depth * 100000) + index);
-        card.style.pointerEvents = opacity > 0.25 ? "auto" : "none";
+        card.style.pointerEvents = opacity > 0.25 && separation < 0.5 ? "auto" : "none";
       });
 
       frameId = requestAnimationFrame(render);
@@ -271,6 +277,9 @@
     frameId = requestAnimationFrame(render);
 
     return {
+      setSeparation: function (value) {
+        targetSeparation = clamp(Number(value) || 0, 0, 1);
+      },
       destroy: function () {
         cancelAnimationFrame(frameId);
         resizeObserver.disconnect();

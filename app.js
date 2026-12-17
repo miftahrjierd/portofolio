@@ -306,8 +306,11 @@
     });
   }
 
-  /* 6b. InfiniteSpiral in Opening View with GitHub Projects */
+  /* 6b. InfiniteSpiral Orbiting Around Lanyard Badge */
   const heroSpiralEl = document.getElementById("hero-spiral");
+  const lanyardHintEl = document.getElementById("lanyard-hint");
+  let heroSpiralInstance = null;
+
   if (heroSpiralEl && typeof window.createInfiniteSpiral === "function") {
     const spiralBase = githubProjects.map(function (proj) {
       return {
@@ -320,22 +323,39 @@
       };
     });
     const spiralItems = spiralBase.concat(spiralBase);
-    window.createInfiniteSpiral(heroSpiralEl, {
+    heroSpiralInstance = window.createInfiniteSpiral(heroSpiralEl, {
       items: spiralItems,
       animationMode: "all",
-      speed: 0.5,
-      radius: 135,
-      cardWidth: 96,
-      cardHeight: 96,
-      verticalSpacing: 58,
-      perspective: 1000,
+      speed: 0.48,
+      radius: 215,
+      cardWidth: 86,
+      cardHeight: 86,
+      verticalSpacing: 52,
+      perspective: 1100,
       cardRadius: 12,
-      centerScale: 1.22,
+      centerScale: 1.16,
       edgeBlur: 5,
-      cardsPerTurn: 7,
+      cardsPerTurn: 8,
       pauseOnHover: true,
     });
   }
+
+  window.addEventListener("lanyard:state", function (event) {
+    const detail = event.detail || {};
+    const sep = detail.flipped ? 1 : Math.max(detail.dragging ? 0.45 : 0, detail.pullRatio || 0);
+    if (heroSpiralInstance && typeof heroSpiralInstance.setSeparation === "function") {
+      heroSpiralInstance.setSeparation(sep);
+    }
+    if (lanyardHintEl) {
+      if (detail.flipped) {
+        lanyardHintEl.textContent = "Card flipped · Pull down or click badge to return";
+      } else if (detail.dragging) {
+        lanyardHintEl.textContent = "Pull down further and release to flip";
+      } else {
+        lanyardHintEl.textContent = "Pull badge down or click to flip · Projects orbit around";
+      }
+    }
+  });
 
   /* 7. Copy Email */
   const copyEmailBtn = document.getElementById("copy-email-btn");

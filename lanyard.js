@@ -1066,14 +1066,30 @@ function mountLanyard(container, options = {}) {
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
+  let dragStartClientY = 0;
+  let maxPullDown = 0;
+
+  const emitState = (pullRatio = 0) => {
+    window.dispatchEvent(
+      new CustomEvent("lanyard:state", {
+        detail: {
+          dragging: Boolean(sim.grab),
+          pullRatio: clamp(pullRatio, 0, 1),
+          flipped: Math.abs(sim.turn) > 0.1,
+        },
+      })
+    );
+  };
 
   const toPointer = event => {
     const rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return false;
     pointer.set(
       ((event.clientX - rect.left) / rect.width) * 2 - 1,
       -((event.clientY - rect.top) / rect.height) * 2 + 1
     );
     raycaster.setFromCamera(pointer, camera);
+    return true;
   };
 
   const pickCard = () => {
@@ -1096,13 +1112,15 @@ function mountLanyard(container, options = {}) {
     }
     sim.turn = sim.turn === 0 ? Math.PI * direction : 0;
     body.angular.addScaledVector(up, FLIP_SPIN * direction);
+    emitState(0);
   };
 
   canvas.style.touchAction = s.interactive ? "pan-y" : "auto";
+  canvas.style.pointerEvents = "none";
 
-  canvas.addEventListener("pointerdown", event => {
+  const onPointerDown = event => {
     if (!s.interactive || event.button > 0) return;
-    toPointer(event);
+    if (!toPointer(event)) return;
     const hit = pickCard();
     if (!hit) return;
     sim.grab = {
@@ -1112,46 +1130,69 @@ function mountLanyard(container, options = {}) {
       from: hit.point.clone(),
       target: hit.point.clone(),
     };
+    dragStartClientY = event.clientY;
+    maxPullDown = 0;
     press = { x: event.clientX, y: event.clientY, time: performance.now(), point: hit.point.clone() };
+    canvas.style.pointerEvents = "auto";
     canvas.setPointerCapture?.(event.pointerId);
     setCursor("grabbing");
     event.preventDefault();
+    emitState(0);
     start();
-  });
+  };
 
-  canvas.addEventListener("pointermove", event => {
+  const onPointerMove = event => {
     if (!s.interactive) return;
-    toPointer(event);
+    if (!toPointer(event)) return;
     if (sim.grab) {
+      const dy = event.clientY - dragStartClientY;
+      if (dy > maxPullDown) maxPullDown = dy;
       if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
       raycaster.ray.at(sim.grab.reach, sim.grab.target);
+      emitState(clamp(dy / 130, 0, 1));
       start();
       return;
     }
     if (event.pointerType === "touch") return;
     hovering = !!pickCard();
+    canvas.style.pointerEvents = hovering ? "auto" : "none";
     setCursor(hovering ? "grab" : "");
-  });
+  };
 
   const onPointerUp = event => {
     if (!sim.grab) return;
+    const releasePoint = sim.grab.target.clone();
     sim.grab = null;
-    if (press && event.type === "pointerup" && performance.now() - press.time < 450) flip(press.point);
+    const isClick = press && event.type === "pointerup" && performance.now() - press.time < 450;
+    const pulledToFlip = event.type === "pointerup" && maxPullDown >= 90;
+    if (isClick) {
+      flip(press.point);
+    } else if (pulledToFlip) {
+      flip(releasePoint);
+    } else {
+      emitState(0);
+    }
     press = null;
+    maxPullDown = 0;
     canvas.releasePointerCapture?.(event.pointerId);
+    canvas.style.pointerEvents = hovering && event.pointerType !== "touch" ? "auto" : "none";
     setCursor(hovering && event.pointerType !== "touch" ? "grab" : "");
     start();
   };
 
-  canvas.addEventListener("pointerup", onPointerUp);
-  canvas.addEventListener("pointercancel", onPointerUp);
+  window.addEventListener("pointerdown", onPointerDown);
+  window.addEventListener("pointermove", onPointerMove, { passive: true });
+  window.addEventListener("pointerup", onPointerUp);
+  window.addEventListener("pointercancel", onPointerUp);
   canvas.addEventListener("lostpointercapture", onPointerUp);
-  canvas.addEventListener(
+  window.addEventListener(
     "touchstart",
     event => {
       if (!s.interactive || event.touches.length !== 1) return;
-      toPointer(event.touches[0]);
-      if (pickCard()) event.preventDefault();
+      if (toPointer(event.touches[0]) && pickCard()) {
+        canvas.style.pointerEvents = "auto";
+        event.preventDefault();
+      }
     },
     { passive: false }
   );
