@@ -283,10 +283,11 @@
       link: "https://github.com/miftahrjierd/panggung-lokal",
     },
     {
-      image: "assets/pos-preview.png",
-      width: 2270,
-      height: 2900,
-      alt: "POS System UI preview board",
+      image: "assets/pos-logo.png",
+      width: 512,
+      height: 512,
+      fit: "contain",
+      alt: "POS System logo",
       label: "POS System",
       meta: "TypeScript · Rust · Microbusiness",
       desc: "A simple point-of-sale system built to support daily transactions and operational needs of microbusinesses.",
@@ -329,6 +330,37 @@
       onChange: function (index) {
         updateSpotlight(index);
       },
+    });
+  }
+
+  /* 6b. InfiniteSpiral in Opening View with GitHub Projects */
+  const heroSpiralEl = document.getElementById("hero-spiral");
+  if (heroSpiralEl && typeof window.createInfiniteSpiral === "function") {
+    const spiralBase = githubProjects.map(function (proj) {
+      return {
+        src: proj.image,
+        alt: proj.alt,
+        label: proj.label,
+        href: proj.link,
+        target: "_blank",
+        fit: proj.fit || "cover",
+      };
+    });
+    const spiralItems = spiralBase.concat(spiralBase);
+    window.createInfiniteSpiral(heroSpiralEl, {
+      items: spiralItems,
+      animationMode: "all",
+      speed: 0.5,
+      radius: 135,
+      cardWidth: 96,
+      cardHeight: 96,
+      verticalSpacing: 58,
+      perspective: 1000,
+      cardRadius: 12,
+      centerScale: 1.22,
+      edgeBlur: 5,
+      cardsPerTurn: 7,
+      pauseOnHover: true,
     });
   }
 

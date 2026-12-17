@@ -284,7 +284,15 @@ button:disabled {
   padding: 16px 0;
 }
 
-.hero-lanyard-wrap {
+.hero-visuals {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.hero-lanyard-wrap,
+.hero-spiral-wrap {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -293,7 +301,7 @@ button:disabled {
 .lanyard {
   position: relative;
   width: 100%;
-  height: clamp(420px, 60vh, 620px);
+  height: clamp(380px, 56vh, 560px);
   overflow: hidden;
 }
 
@@ -301,6 +309,55 @@ button:disabled {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+.hero-spiral {
+  width: 100%;
+  height: clamp(360px, 52vh, 520px);
+}
+
+/* React Bits InfiniteSpiral */
+.infinite-spiral {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.infinite-spiral__stage {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.infinite-spiral__item {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: var(--infinite-spiral-card-width);
+  height: var(--infinite-spiral-card-height);
+  overflow: hidden;
+  border: 1px solid rgba(244, 243, 239, 0.22);
+  border-radius: var(--infinite-spiral-card-radius);
+  background: var(--surface);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity, filter;
+  text-decoration: none;
+}
+
+.infinite-spiral__image {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-position: center;
+  user-select: none;
 }
 
 .lanyard-hint {
@@ -1137,8 +1194,13 @@ a.social-val:hover {
 /* Desktop */
 @media (min-width: 1024px) {
   .hero-stage {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 32px;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+  }
+
+  .hero-visuals {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
   }
 
   .about-layout {

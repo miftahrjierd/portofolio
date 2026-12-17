@@ -103,7 +103,7 @@ def main() -> int:
         fail(errors, f"Found {auditor.inline_scripts} inline <script> blocks")
     if auditor.inline_handlers:
         fail(errors, f"Found inline event handlers: {auditor.inline_handlers}")
-    for js_file in ("app.js", "flux-lines.js", "accordion-gallery.js", "specular-button.js", "option-wheel.js", "lanyard.js", "rotating-text.js"):
+    for js_file in ("app.js", "flux-lines.js", "accordion-gallery.js", "specular-button.js", "option-wheel.js", "lanyard.js", "rotating-text.js", "infinite-spiral.js"):
         source = (ROOT / js_file).read_text(encoding="utf-8")
         for sink in ("innerHTML", "outerHTML", "document.write", "eval(", "new Function("):
             if sink in source:
