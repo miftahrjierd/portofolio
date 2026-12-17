@@ -105,53 +105,7 @@
     enterBtn.addEventListener("click", openPortfolio, { once: true });
   }
 
-  /* 2. Mobile Navigation Menu */
-  const menuToggle = document.getElementById("menu-toggle");
-  const menuLabel = document.getElementById("menu-label");
-  const primaryNav = document.getElementById("primary-nav");
-
-  function closeMenu(returnFocus) {
-    if (!menuToggle || !primaryNav) return;
-    primaryNav.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.setAttribute("aria-label", "Open navigation menu");
-    if (menuLabel) menuLabel.textContent = "Menu";
-    if (returnFocus) menuToggle.focus();
-  }
-
-  if (menuToggle && primaryNav) {
-    menuToggle.addEventListener("click", function () {
-      const willOpen = !primaryNav.classList.contains("is-open");
-      primaryNav.classList.toggle("is-open", willOpen);
-      menuToggle.setAttribute("aria-expanded", String(willOpen));
-      menuToggle.setAttribute("aria-label", willOpen ? "Close navigation menu" : "Open navigation menu");
-      if (menuLabel) menuLabel.textContent = willOpen ? "Close" : "Menu";
-    });
-
-    primaryNav.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        closeMenu(false);
-      });
-    });
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
-        closeMenu(true);
-      }
-    });
-
-    document.addEventListener("click", function (event) {
-      if (
-        primaryNav.classList.contains("is-open") &&
-        !primaryNav.contains(event.target) &&
-        !menuToggle.contains(event.target)
-      ) {
-        closeMenu(false);
-      }
-    });
-  }
-
-  /* 4. Scroll Progress & Scroll-to-Top Control */
+  /* 2. Scroll Progress & Scroll-to-Top Control */
   const progressBar = document.getElementById("scroll-progress-bar");
   const scrollTopBtn = document.getElementById("scroll-top-btn");
   const scrollRingFill = document.getElementById("scroll-ring-fill");
@@ -196,9 +150,8 @@
     });
   }
 
-  /* 5. Active Section Highlight, OptionWheel Scroll Nav & Scroll Reveal */
+  /* 3. OptionWheel Scroll Nav & Scroll Reveal */
   const trackedSections = Array.from(document.querySelectorAll("main > section[id]"));
-  const navLinks = Array.from(document.querySelectorAll(".nav-link[data-section]"));
   const sectionIds = ["beranda", "tentang", "proyek", "kontak"];
   const sectionLabels = ["Home", "About", "Projects", "Contact"];
   const wheelRoot = document.getElementById("section-option-wheel");
@@ -237,14 +190,7 @@
       function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            const id = entry.target.id;
-            navLinks.forEach(function (link) {
-              const isMatch = link.getAttribute("data-section") === id;
-              link.classList.toggle("is-active", isMatch);
-              if (isMatch) link.setAttribute("aria-current", "location");
-              else link.removeAttribute("aria-current");
-            });
-            const idx = sectionIds.indexOf(id);
+            const idx = sectionIds.indexOf(entry.target.id);
             if (optionWheel && idx !== -1) {
               optionWheel.setSelected(idx);
             }

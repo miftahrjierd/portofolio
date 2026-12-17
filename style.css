@@ -25,7 +25,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-top: 20px;
 }
 
 body {
@@ -157,106 +157,6 @@ body.is-locked {
   background: var(--accent);
 }
 
-/* Header */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  min-height: var(--header-h);
-  background: rgba(10, 10, 11, 0.72);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-
-.header-bar {
-  min-height: var(--header-h);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-}
-
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: var(--font-serif);
-  font-size: 1.4rem;
-  letter-spacing: -0.01em;
-}
-
-.site-nav {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-  padding: 12px 16px 18px;
-}
-
-.site-nav.is-open {
-  display: block;
-}
-
-.nav-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 4px 2px;
-  font-size: 0.94rem;
-  font-weight: 500;
-  color: var(--ink-muted);
-  transition: color 0.2s ease;
-}
-
-.nav-link:hover,
-.nav-link.is-active {
-  color: var(--ink);
-}
-
-.nav-link.is-active {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-color: var(--accent);
-}
-
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.menu-btn,
-.subtle-toggle {
-  min-height: 44px;
-  padding: 4px 6px;
-  border: 0;
-  background: transparent;
-  color: var(--ink-muted);
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 500;
-  transition: color 0.2s ease;
-}
-
-.menu-btn:hover,
-.subtle-toggle:hover {
-  color: var(--ink);
-}
-
 /* FluxLines WebGL Backdrop */
 .flux-lines-container {
   position: relative;
@@ -292,7 +192,7 @@ body.is-locked {
   position: relative;
   z-index: 1;
   min-height: 100dvh;
-  padding: calc(var(--header-h) + 24px) 0 40px;
+  padding: 32px 0 40px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1190,23 +1090,6 @@ a.social-val:hover {
 @media (min-width: 720px) {
   .wrap {
     width: min(100% - 56px, var(--wrap-max));
-  }
-
-  .site-nav {
-    display: block;
-    position: static;
-    background: transparent;
-    border: 0;
-    padding: 0;
-  }
-
-  .nav-links {
-    flex-direction: row;
-    gap: 28px;
-  }
-
-  .menu-btn {
-    display: none;
   }
 
   .section {

@@ -180,7 +180,7 @@ def main() -> int:
         fail(errors, f"Expected exactly 1 <h1>, found {auditor.h1_count}")
     if auditor.blocks_zoom:
         fail(errors, "Viewport meta blocks zoom")
-    if not {"header", "nav", "main", "footer"}.issubset(auditor.landmarks):
+    if not {"nav", "main", "footer"}.issubset(auditor.landmarks):
         fail(errors, f"Missing landmarks: {auditor.landmarks}")
     if "prefers-reduced-motion" not in css_text:
         fail(errors, "style.css missing prefers-reduced-motion media query")
