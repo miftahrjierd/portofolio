@@ -229,23 +229,72 @@ button:disabled {
   pointer-events: none;
 }
 
-/* Kinetic FluxLines Hero */
+/* Kinetic FluxLines + ScrollExpand Hero */
 .hero {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
   border-bottom: 1px solid var(--line);
+}
+
+.scroll-expand {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-expand__track {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-expand__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+  background: #050506;
+}
+
+.scroll-expand__frame {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  clip-path: inset(11% 9% 11% 9% round 28px);
+  will-change: clip-path;
+}
+
+.scroll-expand__inner {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.scroll-expand__hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  z-index: 4;
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  pointer-events: none;
+  will-change: opacity, transform;
 }
 
 .hero-inner {
   position: relative;
   z-index: 1;
-  min-height: 100dvh;
-  padding: calc(var(--header-h) + 28px) 0 48px;
+  height: 100%;
+  padding: calc(var(--header-h) + 20px) 0 34px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 48px;
+  gap: 24px;
 }
 
 .hero-top {

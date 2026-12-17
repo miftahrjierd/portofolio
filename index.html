@@ -19,6 +19,7 @@
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="flux-lines.js" defer></script>
+  <script src="scroll-expand.js" defer></script>
   <script src="accordion-gallery.js" defer></script>
   <script src="specular-button.js" defer></script>
   <script src="option-wheel.js" defer></script>
@@ -62,47 +63,60 @@
 
   <main id="konten-utama">
     <section id="beranda" class="hero" aria-labelledby="hero-title">
-      <div class="flux-lines-container hero-flux" id="hero-flux" aria-hidden="true">
-        <canvas class="flux-lines-canvas" aria-hidden="true"></canvas>
-      </div>
+      <div class="scroll-expand" id="hero-scroll-expand">
+        <div class="scroll-expand__track">
+          <div class="scroll-expand__stage">
+            <div class="scroll-expand__frame">
+              <div class="scroll-expand__inner">
+                <div class="flux-lines-container hero-flux" id="hero-flux" aria-hidden="true">
+                  <canvas class="flux-lines-canvas" aria-hidden="true"></canvas>
+                </div>
 
-      <div class="wrap hero-inner">
-        <div class="hero-top">
-          <p class="hero-kicker">Information Systems · Universitas Negeri Semarang</p>
-          <p class="hero-availability">Open for web development internships</p>
-        </div>
+                <div class="wrap hero-inner">
+                  <div class="hero-top">
+                    <p class="hero-kicker">Information Systems · Universitas Negeri Semarang</p>
+                    <p class="hero-availability">Open for web development internships</p>
+                  </div>
 
-        <div class="hero-stage">
-          <div class="hero-center">
-            <h1 id="hero-title" class="hero-display">
-              Miftah <em>Faried</em>
-            </h1>
-            <p class="hero-rotating-line">
-              <span>Building</span>
-              <span id="hero-rotating-text">Fullstack Web</span>
-            </p>
-            <p class="hero-lead">
-              Information Systems student crafting web applications, local digital platforms, and clean operational
-              systems.
-            </p>
-            <div class="hero-actions">
-              <button type="button" class="specular-button specular-button--md" id="hero-start-btn" data-specular>
-                <span class="specular-button__label">Start Exploring</span>
-              </button>
-              <a href="#proyek" class="action-btn action-btn--ghost">View GitHub Projects</a>
+                  <div class="hero-stage">
+                    <div class="hero-center">
+                      <h1 id="hero-title" class="hero-display">
+                        Miftah <em>Faried</em>
+                      </h1>
+                      <p class="hero-rotating-line">
+                        <span>Building</span>
+                        <span id="hero-rotating-text">Fullstack Web</span>
+                      </p>
+                      <p class="hero-lead">
+                        Information Systems student crafting web applications, local digital platforms, and clean
+                        operational systems.
+                      </p>
+                      <div class="hero-actions">
+                        <button type="button" class="specular-button specular-button--md" id="hero-start-btn"
+                          data-specular>
+                          <span class="specular-button__label">Start Exploring</span>
+                        </button>
+                        <a href="#proyek" class="action-btn action-btn--ghost">View GitHub Projects</a>
+                      </div>
+                    </div>
+
+                    <div class="hero-visuals">
+                      <div class="hero-lanyard-wrap">
+                        <div class="lanyard" id="hero-lanyard"></div>
+                        <p class="lanyard-hint">Drag badge or click to flip</p>
+                      </div>
+
+                      <div class="hero-spiral-wrap">
+                        <div class="hero-spiral" id="hero-spiral"></div>
+                        <p class="lanyard-hint">Scroll or drag projects</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <div class="hero-visuals">
-            <div class="hero-lanyard-wrap">
-              <div class="lanyard" id="hero-lanyard"></div>
-              <p class="lanyard-hint">Drag badge or click to flip</p>
-            </div>
-
-            <div class="hero-spiral-wrap">
-              <div class="hero-spiral" id="hero-spiral"></div>
-              <p class="lanyard-hint">Scroll or drag projects</p>
-            </div>
+            <div class="scroll-expand__hint" aria-hidden="true">Scroll to expand</div>
           </div>
         </div>
       </div>

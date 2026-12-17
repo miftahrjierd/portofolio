@@ -78,6 +78,22 @@
     });
   }
 
+  /* 1d. ScrollExpand Zoom-In / Zoom-Out Hero Frame */
+  const scrollExpandEl = document.getElementById("hero-scroll-expand");
+  if (scrollExpandEl && typeof window.createScrollExpand === "function") {
+    window.createScrollExpand(scrollExpandEl, {
+      startWidth: 82,
+      startHeight: 78,
+      startRadius: 28,
+      endRadius: 0,
+      mediaZoom: 1.07,
+      scrollDistance: 0.85,
+      holdDistance: 0.18,
+      smoothing: 0.1,
+      useWindowScroll: true,
+    });
+  }
+
   /* 2. Mobile Navigation Menu */
   const menuToggle = document.getElementById("menu-toggle");
   const menuLabel = document.getElementById("menu-label");
