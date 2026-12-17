@@ -1,185 +1,233 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Portofolio Miftah — Mahasiswa Sistem Informasi Universitas Negeri Semarang. Menampilkan proyek dan informasi kontak.">
-  <title>Portofolio Miftah</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    content="Miftah Faried, Information Systems student at Universitas Negeri Semarang. Fullstack web development portfolio and GitHub projects.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Miftah Faried | Portfolio</title>
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f4f3ef'%3EMF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="flux-lines.js" defer></script>
+  <script src="accordion-gallery.js" defer></script>
+  <script src="specular-button.js" defer></script>
+  <script src="option-wheel.js" defer></script>
+  <script src="rotating-text.js" defer></script>
+  <script src="app.js" defer></script>
+  <script type="module" src="lanyard.js"></script>
 </head>
 
 <body>
+  <a class="skip-link" href="#konten-utama">Skip to main content</a>
 
-  <header class="site-header">
-    <h1>Halo, Perkenalkan nama saya Miftah Faried</h1>
-    <p>Mahasiswa Sistem Informasi Universitas Negeri Semarang</p>
+  <div class="scroll-line" aria-hidden="true">
+    <div class="scroll-line-fill" id="scroll-progress-bar"></div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-bar">
+      <a href="#beranda" class="wordmark">Miftah Faried</a>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="#tentang" class="nav-link" data-section="tentang">About</a></li>
+          <li><a href="#proyek" class="nav-link" data-section="proyek">Projects</a></li>
+          <li><a href="#kontak" class="nav-link" data-section="kontak">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav"
+          aria-label="Open navigation menu">
+          <span id="menu-label">Menu</span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <nav class="site-nav">
-    <ul>
-    </ul>
-  </nav>
-
-  <aside class="sidebar">
-    <div class="profile-card">
-      <img class="avatar" src="profile.jpg" alt="Foto Miftah">
-      <h3>Miftah Faried</h3>
-      <p class="mb-2">
-      </p>
-    </div>
-
-    <nav class="sidebar-nav">
-      <ul class="nav-list">
-        <li><a href="#tentang" class="sidebar-link">Tentang</a></li>
-        <li><a href="#proyek" class="sidebar-link">Proyek</a></li>
-        <li><a href="#kontak" class="sidebar-link">Kontak</a></li>
-      </ul>
-    </nav>
+  <aside class="scroll-wheel-dock" aria-label="Quick section scroll navigation">
+    <div id="section-option-wheel"></div>
   </aside>
 
-  <main class="main-content">
+  <main id="konten-utama">
+    <section id="beranda" class="hero" aria-labelledby="hero-title">
+      <div class="flux-lines-container hero-flux" id="hero-flux" aria-hidden="true">
+        <canvas class="flux-lines-canvas" aria-hidden="true"></canvas>
+      </div>
 
-    <div class="alert alert-info alert-dismissible fade show" role="alert">
-      <strong> Selamat datang!</strong> Saya sedang mencari kesempatan magang di bidang pengembangan web.
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
-    </div>
+      <div class="wrap hero-inner">
+        <div class="hero-top">
+          <p class="hero-kicker">Information Systems · Universitas Negeri Semarang</p>
+          <p class="hero-availability">Open for web development internships</p>
+        </div>
 
-    <section id="tentang" class="content-block fade-in">
-      <h2>Tentang Saya</h2>
-      <p>
-        Saya mahasiswa Sistem Informasi yang tertarik pada pengembangan web,
-        basis data, dan riset teknologi terapan. Laman ini dibuat sebagai
-        contoh latihan CSS: header, navigasi, konten utama, sidebar, dan
-        footer disusun memakai CSS Grid, dengan sedikit animasi dan sentuhan
-        Bootstrap pada elemen tertentu.
-      </p>
-    </section>
-
-    <section id="proyek" class="content-block fade-in">
-      <h2>Proyek</h2>
-      <p>Contoh proyek ditampilkan dalam grid thumbnail yang otomatis menyesuaikan jumlah kolom sesuai lebar layar.</p>
-
-      <div class="thumbnail-grid">
-
-        <article class="thumb-card">
-          <div class="thumb-img overflow-hidden">
-            <img src="badminton-preview.png" alt="Preview Reservasi Lapangan Badminton"
-              style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">
+        <div class="hero-stage">
+          <div class="hero-center">
+            <h1 id="hero-title" class="hero-display">
+              Miftah <em>Faried</em>
+            </h1>
+            <p class="hero-rotating-line">
+              <span>Building</span>
+              <span id="hero-rotating-text">Fullstack Web</span>
+            </p>
+            <p class="hero-lead">
+              Information Systems student crafting web applications, local digital platforms, and clean operational
+              systems.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="specular-button specular-button--md" id="hero-start-btn" data-specular>
+                <span class="specular-button__label">Start Exploring</span>
+              </button>
+              <a href="#proyek" class="action-btn action-btn--ghost">View GitHub Projects</a>
+            </div>
           </div>
-          <h5>Reservasi Lapangan Badminton</h5>
-          <p class="small text-muted mb-2" style="font-size: 0.85rem; line-height: 1.3;">Sistem booking &amp; reservasi
-            lapangan badminton berbasis web.</p>
-          <span class="badge bg-info text-dark">PHP · MySQL</span>
-          <div class="mt-2">
-            <a href="https://github.com/miftahrjierd/badminton" target="_blank" rel="noopener noreferrer"
-              class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip"
-              title="Lihat repositori GitHub Reservasi Lapangan Badminton">GitHub Repo ↗</a>
-          </div>
-        </article>
 
-        <article class="thumb-card">
-          <div class="thumb-img overflow-hidden">
-            <img src="arsenalfigma.png" alt="Preview Desain UI/UX Figma Arsenal"
-              style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px;">
+          <div class="hero-lanyard-wrap">
+            <div class="lanyard" id="hero-lanyard"></div>
+            <p class="lanyard-hint">Drag badge or click to flip</p>
           </div>
-          <h5>Desain UI/UX</h5>
-          <p class="small text-muted mb-2" style="font-size: 0.85rem; line-height: 1.3;">Prototype interaktif rancangan
-            UI/UX (Design Pertama).</p>
-          <span class="badge bg-warning text-dark mb-2">Figma</span>
-          <div class="d-flex flex-column gap-1 mt-2">
-            <a href="https://www.figma.com/proto/q3hQnAPA1QCTU8B717liGc/Design-pertama?node-id=0-1&t=PX0wO1NSpd5AdIfj-1"
-              target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip"
-              title="Buka Figma Prototype di tab baru">Figma Link ↗</a>
-            <button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#figmaModal">
-              Preview Prototype
-            </button>
-          </div>
-        </article>
-
-        <article class="thumb-card">
-          <div class="thumb-img overflow-hidden" style="background: #f0ece4; height: 180px;">
-            <img src="ATR-ANTARES.jpg" alt="Preview Robotics ATR-Antares"
-              style="width: 100%; height: 100%; object-fit: contain; border-radius: 6px; padding: 10px;">
-          </div>
-          <h5>Robotics ATR-Antares</h5>
-          <span class="badge bg-danger">UKM Riptek</span>
-          <button class="btn btn-sm btn-outline-primary mt-2" data-bs-toggle="tooltip"
-            title="Lihat detail perjalanan Robotics saya di Tim Antares dan UKM Riptek">Detail</button>
-        </article>
-
+        </div>
       </div>
     </section>
 
+    <section id="tentang" class="section about" aria-labelledby="tentang-title">
+      <div class="wrap">
+        <div class="about-layout reveal">
+          <h2 id="tentang-title" class="section-label">About</h2>
 
+          <div class="about-statement">
+            <p class="lead-statement">
+              Information Systems student at Universitas Negeri Semarang building <em>fullstack web</em> applications
+              with structured architecture and clear interfaces.
+            </p>
+            <p class="body-copy">
+              Experienced in developing a disaster-response platform with React and Express, a TypeScript web platform
+              connecting local Indonesian musicians with event organizers, a point-of-sale system for microbusinesses,
+              and a PHP/MySQL court reservation app.
+            </p>
+          </div>
+        </div>
 
-    <section id="kontak" class="content-block fade-in">
-      <h2>Kontak</h2>
-      <p>Jangan ragu untuk menghubungi saya melalui salah satu kanal berikut:</p>
-
-      <ul class="list-group list-group-flush contact-list">
-        <li class="list-group-item">
-          <strong>Email:</strong>
-          <a href="mailto:miftah@students.unnes.ac.id">miftahfaried018@gmail.com</a>
-        </li>
-        <li class="list-group-item">
-          <strong>GitHub:</strong>
-          <a href="https://github.com/miftahrjierd" target="_blank"
-            rel="noopener noreferrer">github.com/miftahrjierd</a>
-        </li>
-        <li class="list-group-item">
-          <strong>LinkedIn:</strong>
-          <a href="https://www.linkedin.com/in/miftah-faried-37b7a3286/" target="_blank"
-            rel="noopener noreferrer">linkedin.com/in/miftah-faried-37b7a3286/ </a>
-        </li>
-        <li class="list-group-item">
-          <strong>Lokasi:</strong> Semarang, Jawa Tengah
-        </li>
-      </ul>
+        <dl class="ledger reveal">
+          <div class="ledger-row">
+            <dt>Education</dt>
+            <dd>B.S. in Information Systems, Universitas Negeri Semarang</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Core Stack</dt>
+            <dd>TypeScript, React, Express, PHP, MySQL, SQLite, Rust</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Availability</dt>
+            <dd>Open for web development internship opportunities</dd>
+          </div>
+          <div class="ledger-row">
+            <dt>Location</dt>
+            <dd>Semarang, Central Java, Indonesia</dd>
+          </div>
+        </dl>
+      </div>
     </section>
 
+    <section id="proyek" class="section projects" aria-labelledby="proyek-title">
+      <div class="wrap">
+        <div class="projects-head reveal">
+          <div>
+            <h2 id="proyek-title" class="projects-heading">GitHub <em>Projects</em></h2>
+            <p class="projects-note">Hover or select a panel to inspect details, click the active panel to open its
+              repository.</p>
+          </div>
+          <a href="https://github.com/miftahrjierd" target="_blank" rel="noopener noreferrer" class="github-all-link">
+            github.com/miftahrjierd
+          </a>
+        </div>
+
+        <div class="gallery-wrap reveal">
+          <div id="project-accordion"></div>
+        </div>
+
+        <div class="spotlight-bar reveal" id="project-spotlight">
+          <div class="spotlight-meta">
+            <span class="spotlight-tag" id="spotlight-tag">TypeScript · React 19 · Express 5</span>
+            <h3 class="spotlight-title" id="spotlight-title">Projek Tanggap Semarang</h3>
+            <p class="spotlight-desc" id="spotlight-desc">
+              Disaster information and emergency response platform for Semarang built with Fullstack JavaScript (React
+              19, Express 5, Leaflet, SQLite, and AI Assistant).
+            </p>
+          </div>
+          <div class="spotlight-cta">
+            <a href="https://github.com/miftahrjierd/Projek-Tanggap-Semarang" target="_blank"
+              rel="noopener noreferrer" class="specular-button specular-button--md" id="spotlight-repo-link"
+              data-specular>
+              <span class="specular-button__label">Open GitHub Repository</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="section contact" aria-labelledby="kontak-title">
+      <div class="wrap">
+        <div class="contact-top reveal">
+          <h2 id="kontak-title" class="section-label">Contact</h2>
+          <p class="contact-lead">Have an internship opportunity or web project in mind? Reach out directly.</p>
+          <a href="mailto:miftahfaried018@gmail.com" class="contact-email">miftahfaried018@gmail.com</a>
+          <div class="contact-tools">
+            <button type="button" class="specular-button specular-button--md" id="copy-email-btn"
+              data-email="miftahfaried018@gmail.com" data-specular>
+              <span class="specular-button__label">Copy Email</span>
+            </button>
+            <span class="copy-feedback" id="copy-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <ul class="social-strip reveal">
+          <li>
+            <span class="social-key">GitHub</span>
+            <a href="https://github.com/miftahrjierd" target="_blank" rel="noopener noreferrer"
+              class="social-val">github.com/miftahrjierd</a>
+          </li>
+          <li>
+            <span class="social-key">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/miftah-faried-37b7a3286/" target="_blank" rel="noopener noreferrer"
+              class="social-val">linkedin.com/in/miftah-faried-37b7a3286</a>
+          </li>
+          <li>
+            <span class="social-key">Location</span>
+            <span class="social-val">Semarang, Central Java, Indonesia</span>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
-    <div class="marquee">
-      <p>Terima kasih sudah berkunjung, hubungi saya untuk kolaborasi, proyek dibuat dengan HTML, CSS, dan Bootstrap
-      </p>
+    <div class="wrap footer-bar">
+      <p class="copyright">&copy; 2026 Miftah Faried</p>
+      <a href="#beranda" class="footer-top">Back to top</a>
     </div>
-    <p class="copyright">&copy; 2026 Miftah. Contoh laman untuk tugas CSS.</p>
   </footer>
 
-  <div class="modal fade" id="figmaModal" tabindex="-1" aria-labelledby="figmaModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-xl modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="figmaModalLabel"> Pratinjau Desain UI/UX (Figma Prototype)</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-        </div>
-        <div class="modal-body p-0" style="height: 600px;">
-          <iframe style="border: none; width: 100%; height: 100%;"
-            src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2Fq3hQnAPA1QCTU8B717liGc%2FDesign-pertama%3Fnode-id%3D0-1%26t%3DPX0wO1NSpd5AdIfj-1"
-            allowfullscreen>
-          </iframe>
-        </div>
-        <div class="modal-footer justify-content-between">
-          <a href="https://www.figma.com/proto/q3hQnAPA1QCTU8B717liGc/Design-pertama?node-id=0-1&t=PX0wO1NSpd5AdIfj-1"
-            target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Buka Langsung di Figma ↗
-          </a>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script>
-    document.querySelectorAll('[data-bs-toggle="tooltip"]')
-      .forEach(function (el) { new bootstrap.Tooltip(el); });
-  </script>
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" aria-label="Back to top" hidden>
+    <svg class="scroll-ring" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false">
+      <circle class="scroll-ring-track" cx="24" cy="24" r="21" fill="none" stroke-width="2" />
+      <circle class="scroll-ring-fill" id="scroll-ring-fill" cx="24" cy="24" r="21" fill="none" stroke-width="2" />
+    </svg>
+    <svg class="scroll-top-arrow" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" />
+    </svg>
+  </button>
 </body>
 
 </html>
