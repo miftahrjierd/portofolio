@@ -649,6 +649,51 @@ body.is-locked {
   font-weight: 500;
 }
 
+/* Experience */
+.exp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.exp-row {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.exp-period {
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-org {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.45rem, 2.8vw, 2rem);
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.exp-role {
+  margin: 6px 0 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.exp-desc {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
 /* Languages & Tools (Logo Only) */
 .tools-head {
   margin-bottom: 32px;
@@ -1146,7 +1191,8 @@ a.social-val:hover {
     padding: 96px 0;
   }
 
-  .ledger-row {
+  .ledger-row,
+  .exp-row {
     grid-template-columns: 220px 1fr;
     gap: 24px;
     align-items: baseline;

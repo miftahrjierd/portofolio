@@ -152,8 +152,8 @@
 
   /* 3. OptionWheel Scroll Nav & Scroll Reveal */
   const trackedSections = Array.from(document.querySelectorAll("main > section[id]"));
-  const sectionIds = ["beranda", "tentang", "tools", "proyek", "kontak"];
-  const sectionLabels = ["Home", "About", "Tools", "Projects", "Contact"];
+  const sectionIds = ["beranda", "tentang", "experience", "tools", "proyek", "kontak"];
+  const sectionLabels = ["Home", "About", "Experience", "Tools", "Projects", "Contact"];
   const wheelRoot = document.getElementById("section-option-wheel");
   let optionWheel = null;
 
