@@ -914,8 +914,9 @@ function mountLanyard(container, options = {}) {
         const normX = (rect.left + rect.width / 2) / view.width;
         const normTop = rect.top / view.height;
         const stageWorldH = (rect.height / view.height) * viewHeight;
+        const scrollShift = (window.scrollY / view.height) * viewHeight;
         const anchorX = (normX - 0.5) * viewWidth;
-        const anchorY = (0.5 - normTop) * viewHeight + 0.15;
+        const anchorY = viewHeight / 2 + 0.35 + scrollShift;
         const cardTop = (0.5 - normTop) * viewHeight - stageWorldH * mix(0.14, 0.36, clamp(s.strapLength, 0, 1));
         const hangTop = cardTop + (layout.hangY - layout.height / 2);
         sim.anchor.set(anchorX, anchorY, 0);
