@@ -152,8 +152,8 @@
 
   /* 3. OptionWheel Scroll Nav & Scroll Reveal */
   const trackedSections = Array.from(document.querySelectorAll("main > section[id]"));
-  const sectionIds = ["beranda", "tentang", "proyek", "kontak"];
-  const sectionLabels = ["Home", "About", "Projects", "Contact"];
+  const sectionIds = ["beranda", "tentang", "tools", "proyek", "kontak"];
+  const sectionLabels = ["Home", "About", "Tools", "Projects", "Contact"];
   const wheelRoot = document.getElementById("section-option-wheel");
   let optionWheel = null;
 
@@ -262,7 +262,7 @@
       fit: "contain",
       alt: "POS System logo",
       label: "POS System",
-      meta: "TypeScript · Rust · Microbusiness",
+      meta: "TypeScript · Microbusiness",
       desc: "A simple point-of-sale system built to support daily transactions and operational needs of microbusinesses.",
       link: "https://github.com/miftahrjierd/POS-",
     },

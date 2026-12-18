@@ -649,6 +649,49 @@ body.is-locked {
   font-weight: 500;
 }
 
+/* Languages & Tools */
+.tools-head {
+  margin-bottom: 36px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+
+.tool-group-title {
+  margin: 0 0 16px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tool-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.tool-list li {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.04rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: color 0.2s ease, padding-left 0.2s var(--ease);
+}
+
+.tool-list li:hover {
+  color: var(--accent);
+  padding-left: 6px;
+}
+
 /* Projects + AccordionGallery */
 .projects-head {
   display: flex;
@@ -1105,6 +1148,11 @@ a.social-val:hover {
     grid-template-columns: 220px 1fr;
     gap: 24px;
     align-items: baseline;
+  }
+
+  .tools-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
   }
 
   .projects-head {
