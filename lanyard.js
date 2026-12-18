@@ -903,20 +903,28 @@ function mountLanyard(container, options = {}) {
     }
   );
 
-  const frameView = () => {
-    const aspect = view.width / view.height;
-    let viewHeight = layout.height / clamp(s.size, 0.15, 0.9);
-    const minimumWidth = layout.width / 0.72;
-    if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
-    const viewWidth = viewHeight * aspect;
-    camera.aspect = aspect;
-    camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
-    camera.lookAt(0, 0, 0);
-    camera.updateProjectionMatrix();
-    camera.updateMatrixWorld();
-    foilUniforms.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(camera.matrixWorldInverse);
-    foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
-    foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
+  const anchorTarget = document.getElementById("hero-orbit-stage");
+  const viewMetrics = { viewWidth: 1, viewHeight: 1 };
+
+  const syncAnchor = () => {
+    const { viewWidth, viewHeight } = viewMetrics;
+    if (anchorTarget) {
+      const rect = anchorTarget.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        const normX = (rect.left + rect.width / 2) / view.width;
+        const normTop = rect.top / view.height;
+        const stageWorldH = (rect.height / view.height) * viewHeight;
+        const anchorX = (normX - 0.5) * viewWidth;
+        const anchorY = (0.5 - normTop) * viewHeight + 0.15;
+        const cardTop = (0.5 - normTop) * viewHeight - stageWorldH * mix(0.14, 0.36, clamp(s.strapLength, 0, 1));
+        const hangTop = cardTop + (layout.hangY - layout.height / 2);
+        sim.anchor.set(anchorX, anchorY, 0);
+        configureSimulation(sim, layout, Math.max(0.45, anchorY - hangTop));
+        sim.nodes[0].copy(sim.anchor);
+        sim.previous[0].copy(sim.anchor);
+        return;
+      }
+    }
     const anchorX = ((ANCHORS[s.anchor] ?? 0.5) - 0.5) * viewWidth;
     const anchorY = viewHeight / 2 + 0.2;
     const cardTop = viewHeight / 2 - viewHeight * mix(0.12, 0.42, clamp(s.strapLength, 0, 1));
@@ -925,6 +933,26 @@ function mountLanyard(container, options = {}) {
     configureSimulation(sim, layout, anchorY - hangTop);
     sim.nodes[0].copy(sim.anchor);
     sim.previous[0].copy(sim.anchor);
+  };
+
+  const frameView = () => {
+    const aspect = view.width / view.height;
+    const targetH = anchorTarget ? Math.max(280, anchorTarget.clientHeight) : view.height;
+    let viewHeight = (layout.height / clamp(s.size, 0.15, 0.9)) * (view.height / targetH);
+    const minimumWidth = layout.width / 0.72;
+    if (viewHeight * aspect < minimumWidth) viewHeight = minimumWidth / aspect;
+    const viewWidth = viewHeight * aspect;
+    viewMetrics.viewWidth = viewWidth;
+    viewMetrics.viewHeight = viewHeight;
+    camera.aspect = aspect;
+    camera.position.set(0, 0, viewHeight / 2 / Math.tan((FOV * Math.PI) / 360));
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+    foilUniforms.foilKey.value.set(-2.5, 4, 6).normalize().transformDirection(camera.matrixWorldInverse);
+    foilUniforms.foilFill.value.set(3, -1, 4).normalize().transformDirection(camera.matrixWorldInverse);
+    foilUniforms.foilTop.value.set(0.5, 4.5, 8).normalize().transformDirection(camera.matrixWorldInverse);
+    syncAnchor();
   };
 
   const points = Array.from({ length: SAMPLES }, () => new THREE.Vector3());
@@ -1066,6 +1094,8 @@ function mountLanyard(container, options = {}) {
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
+  const dragPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+  const hitPoint = new THREE.Vector3();
   let dragStartClientY = 0;
   let maxPullDown = 0;
 
@@ -1148,7 +1178,11 @@ function mountLanyard(container, options = {}) {
       const dy = event.clientY - dragStartClientY;
       if (dy > maxPullDown) maxPullDown = dy;
       if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) > 6) press = null;
-      raycaster.ray.at(sim.grab.reach, sim.grab.target);
+      if (raycaster.ray.intersectPlane(dragPlane, hitPoint)) {
+        sim.grab.target.copy(hitPoint);
+      } else {
+        raycaster.ray.at(sim.grab.reach, sim.grab.target);
+      }
       emitState(clamp(dy / 130, 0, 1));
       start();
       return;
@@ -1213,6 +1247,16 @@ function mountLanyard(container, options = {}) {
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(container);
+  if (anchorTarget) resizeObserver.observe(anchorTarget);
+  window.addEventListener("resize", resize);
+  window.addEventListener(
+    "scroll",
+    () => {
+      syncAnchor();
+      start();
+    },
+    { passive: true }
+  );
   const intersectionObserver = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) start();
