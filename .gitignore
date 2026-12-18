@@ -1,4 +1,16 @@
-# Secrets & environment
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+
+# Production
+/build
+
+# Environment & secrets
 .env
 .env.*
 *.pem
@@ -8,12 +20,11 @@
 *.sqlite
 *.db
 
-# OS & editor files
+# Debug & OS
+npm-debug.log*
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# Python cache
-__pycache__/
-*.pyc
+*.tsbuildinfo
+next-env.d.ts
